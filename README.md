@@ -224,8 +224,8 @@ Netlify finds the four forms automatically when the site is deployed:
 
 ## Placeholders still to fill in
 
-- **Opening hours** in `js/main.js` (now an example: Mon to Fri 08:30 to 19:00, Sat 09:00 to 19:00,
-  19:00, Sunday 18:00). Also update the static copy in the HTML, see above.
+- **Closing times:** Vienna opens at 08:00 every day. The closing times (Monday to Saturday 19:00,
+  Sunday 18:00) are still an example. Change them in the Hours tab of the admin portal.
 - **Email address:** none is shown. If you want one, add it in all pages (footer and contact page)
   and in the JSON-LD on both home pages.
 - **Photos:** full size versions of the two real photos, and all remaining placeholders (see the
