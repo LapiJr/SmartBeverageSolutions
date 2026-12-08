@@ -1,10 +1,10 @@
 // Vienna Konditorei: one small Netlify Function for
-//   - the admin portal (login for Ali and Mustafa, menu, photos, hours, vacancies, texts, form submissions)
+//   - the admin portal (login for Mustafa, menu, photos, hours, vacancies, texts, form submissions)
 //   - the public site data (/api/site), uploaded photos (/api/img/...)
 //   - the downloadable menu (/menu.pdf and /nl/menu.pdf)
 //
 // Data lives in Netlify Blobs. Settings are environment variables in Netlify:
-//   ADMIN_PASSWORD_ALI, ADMIN_PASSWORD_MUSTAFA   first passwords for the two accounts
+//   ADMIN_PASSWORD_MUSTAFA                     first password for the admin account
 //   NETLIFY_API_TOKEN                          lets the portal read form submissions
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
@@ -13,7 +13,7 @@ import { buildMenuPdf } from './lib/pdf.mjs';
 
 export const config = { path: ['/api/*', '/menu.pdf', '/nl/menu.pdf'] };
 
-const USERS = { ali: 'Ali', mustafa: 'Mustafa' }; // the only two accounts
+const USERS = { mustafa: 'Mustafa' }; // the only account
 const COOKIE = 'vk_session';
 const SESSION_DAYS = 7;
 const MAX_FAILS = 5;
@@ -270,7 +270,7 @@ const KEY_RE = /^[a-f0-9]{24}\.(jpg|png|webp)$/;
 const SLOT_RE = /^[a-z0-9-]{1,40}\.jpg$/;
 
 function cleanImages(input) {
-  const out = { slots: {}, gallery: null };
+  const out = { slots: {}, gallery: null, history: null };
   if (input?.slots && typeof input.slots === 'object') {
     for (const [slot, key] of Object.entries(input.slots).slice(0, 60)) {
       if (SLOT_RE.test(slot) && KEY_RE.test(String(key))) out.slots[slot] = key;
@@ -285,6 +285,15 @@ function cleanImages(input) {
       out.gallery.push({ src, alt: pair(g.alt, 140) || { en: 'Photo of Vienna Konditorei', nl: 'Foto van Vienna Konditorei' } });
     }
   }
+  if (Array.isArray(input?.history)) {
+    out.history = [];
+    for (const h of input.history.slice(0, 60)) {
+      const src = String(h?.src || '');
+      const ok = /^\/images\/[a-z0-9-]{1,40}\.jpg$/.test(src) || (src.startsWith('/api/img/') && KEY_RE.test(src.slice(9)));
+      if (!ok) continue;
+      out.history.push({ src, year: str(h.year, 20), caption: pair(h.caption, 300) });
+    }
+  }
   return out;
 }
 
@@ -294,6 +303,7 @@ async function saveImages(req) {
   // Remove uploaded photos that are no longer used anywhere.
   const keep = new Set(Object.values(clean.slots));
   for (const g of clean.gallery || []) if (g.src.startsWith('/api/img/')) keep.add(g.src.slice(9));
+  for (const h of clean.history || []) if (h.src.startsWith('/api/img/')) keep.add(h.src.slice(9));
   const store = images();
   const { blobs } = await store.list();
   await Promise.all(blobs.filter((b) => !keep.has(b.key)).map((b) => store.delete(b.key)));

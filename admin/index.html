@@ -22,13 +22,8 @@
     <div class="logo"><span class="logo-main">Vienna</span><span class="logo-sub">Konditorei</span></div>
     <h1 class="login-title">Admin portal</h1>
     <form class="form" id="login-form" novalidate>
-      <div class="field">
-        <label for="login-user">Name</label>
-        <select class="select" id="login-user" name="user" required>
-          <option value="ali">Ali</option>
-          <option value="mustafa">Mustafa</option>
-        </select>
-      </div>
+      <input type="hidden" id="login-user" name="user" value="mustafa">
+      <p class="login-name">Sign in as <strong>Mustafa</strong></p>
       <div class="field">
         <label for="login-password">Password</label>
         <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required>
@@ -111,6 +106,13 @@
         <label class="btn btn--outline file-btn">+ Add a photo<input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" id="gallery-add" class="visually-hidden"></label>
       </p>
 
+      <h2 class="panel-sub">Vienna over the years</h2>
+      <p class="note-small">The old photos on the "Over the years" page. Give each photo a year and a short caption in English and Dutch. Leave the year empty if you do not know it.</p>
+      <div id="history-editor" class="photo-grid"></div>
+      <p>
+        <label class="btn btn--outline file-btn">+ Add an old photo<input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" id="history-add" class="visually-hidden"></label>
+      </p>
+
       <h2 class="panel-sub">Every other photo on the website</h2>
       <p class="note-small">Each box below is one photo spot on the website, including the large photo at the top of the home page. Replace it with a new photo, or remove yours to go back to the original.</p>
       <div id="slot-editor" class="photo-grid"></div>
@@ -157,7 +159,7 @@
 
     <!-- Account -->
     <section class="panel" id="panel-account" role="tabpanel" aria-labelledby="tab-account" tabindex="0" hidden>
-      <div class="panel-head"><div><h1>Account</h1><p class="note-small">There are two accounts for this portal: Ali and Mustafa. Each person can change their own password here.</p></div></div>
+      <div class="panel-head"><div><h1>Account</h1><p class="note-small">There is one account for this portal: Mustafa. You can change your password here.</p></div></div>
       <form class="form form-narrow" id="password-form" novalidate>
         <div class="field"><label for="pw-current">Current password</label><input class="input" id="pw-current" type="password" autocomplete="current-password" required></div>
         <div class="field"><label for="pw-next">New password</label><span class="hint" id="pw-hint">At least 10 characters.</span><input class="input" id="pw-next" type="password" autocomplete="new-password" minlength="10" required aria-describedby="pw-hint"></div>

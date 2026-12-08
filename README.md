@@ -5,7 +5,7 @@ A small, fast, bilingual website for Vienna Konditorei, a cafe on the Plaats in 
 - Plain HTML, CSS and a little JavaScript. No framework, no build step.
 - English at the root (`/`), Dutch in `/nl/`.
 - Ready for Netlify, including Netlify Forms for the contact and job forms.
-- An admin portal at `/admin/` for Ali and Mustafa: job applications, contact messages, the menu and
+- An admin portal at `/admin/` for Mustafa: job applications, contact messages, the menu and
   the photos. See "Admin portal" below.
 - The menu can be downloaded as a PDF (`/menu.pdf` and `/nl/menu.pdf`). It is made fresh from the
   current menu, so it always has the latest items and prices.
@@ -14,7 +14,8 @@ A small, fast, bilingual website for Vienna Konditorei, a cafe on the Plaats in 
 
 ```
 /index.html, about.html, menu.html, contact.html, vacancies.html, privacy.html, thank-you.html, 404.html
-/nl/index.html, over-ons.html, menu.html, contact.html, vacatures.html, privacy.html, bedankt.html
+/over-the-years.html (Vienna over the years, old photos)
+/nl/index.html, over-ons.html, door-de-jaren.html, menu.html, contact.html, vacatures.html, privacy.html, bedankt.html
 /css/style.css      all styling (colors, fonts and spacing are at the top)
 /js/main.js         opening hours, mobile menu, language switch, small effects
 /js/menu-data.js    the full menu with prices, in English and Dutch
@@ -28,14 +29,14 @@ A small, fast, bilingual website for Vienna Konditorei, a cafe on the Plaats in 
 
 ## Admin portal
 
-Go to `https://your-site/admin/`. Only two people can sign in: **Ali** and **Mustafa**.
+Go to `https://your-site/admin/`. Only one person can sign in: **Mustafa**.
 
 | Tab | What you can do |
 |---|---|
 | Applications | Read every job application, open the CV, reply by email, delete |
 | Messages | Read messages from the Contact page, reply by email, delete |
 | Menu | Change prices and texts, add, move or delete items, groups and categories |
-| Photos | Add, remove and reorder the home gallery photos; replace any other photo or go back to the original |
+| Photos | Add, remove and reorder the home gallery photos and the old photos on the "Over the years" page (with year and caption); replace any other photo or go back to the original |
 | Hours | Change the weekly opening hours and add special days such as holidays |
 | Vacancies | Add, edit, close or delete job openings |
 | Website | Switch the red announcement bar on or off, and edit the Home and About texts, including the owner story |
@@ -50,11 +51,10 @@ The portal needs the site to be deployed from GitHub (Option B below). Drag and 
 include the server part.
 
 1. In Netlify open your site > *Site configuration* > *Environment variables* > *Add a variable*
-   and add these three (tick "Contains secret values" if offered):
+   and add these two (tick "Contains secret values" if offered):
 
    | Key | Value |
    |---|---|
-   | `ADMIN_PASSWORD_ALI` | a first password for Ali (make it long) |
    | `ADMIN_PASSWORD_MUSTAFA` | a first password for Mustafa (make it long) |
    | `NETLIFY_API_TOKEN` | a personal access token, see step 2 |
 
@@ -67,9 +67,10 @@ include the server part.
 
 ### Good to know
 
-- **Forgot a password?** Change `ADMIN_PASSWORD_ALI` or `ADMIN_PASSWORD_MUSTAFA` in Netlify, then ask
+- **Forgot a password?** Change `ADMIN_PASSWORD_MUSTAFA` in Netlify, then ask
   the developer to clear the saved password (in Netlify: *Blobs* > store `vienna` > key `auth`,
-  delete it). Both people then sign in with the first passwords again.
+  delete it). Mustafa then signs in with the first password again.
+- Ali no longer has access. If `ADMIN_PASSWORD_ALI` is still set in Netlify, delete it.
 - The second account used to be called Marko. If `ADMIN_PASSWORD_MARKO` is still set in Netlify, delete it
   and add `ADMIN_PASSWORD_MUSTAFA` instead.
 - After 5 wrong passwords an account is locked for 15 minutes. You stay signed in for 7 days.
@@ -230,7 +231,7 @@ Netlify finds the four forms automatically when the site is deployed:
   and in the JSON-LD on both home pages.
 - **Photos:** full size versions of the two real photos, and all remaining placeholders (see the
   table above). Use the Photos tab in the admin portal.
-- **Admin portal settings** in Netlify: `ADMIN_PASSWORD_ALI`, `ADMIN_PASSWORD_MUSTAFA` and
+- **Admin portal settings** in Netlify: `ADMIN_PASSWORD_MUSTAFA` and
   `NETLIFY_API_TOKEN` (see "Admin portal").
 - **Short description of the cafe** on the home page (marked `PLACEHOLDER` in `index.html` and
   `nl/index.html`).

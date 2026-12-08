@@ -602,6 +602,59 @@
     ]);
   }
 
+  var DEFAULT_HISTORY = [1, 2, 3, 4].map(function (n) {
+    return { src: '/images/history-' + n + '.jpg', year: '', caption: { en: '', nl: '' } };
+  });
+
+  function historyList() {
+    return Array.isArray(state.images.history) ? state.images.history : JSON.parse(JSON.stringify(DEFAULT_HISTORY));
+  }
+
+  function historyCard(list, item, index) {
+    var saveSoon;
+    item.caption = item.caption || { en: '', nl: '' };
+    function changed() {
+      state.images.history = list;
+      clearTimeout(saveSoon);
+      saveSoon = setTimeout(function () { api('/api/admin/images', { method: 'PUT', body: state.images }).then(function () { photoStatus('Saved', 'is-ok'); }); }, 900);
+    }
+    function textField(label, value, oninput, max, long) {
+      var id = 'hy' + (++uid);
+      var control = long
+        ? h('textarea', { class: 'textarea textarea--s', id: id, maxlength: max, oninput: function (e) { oninput(e.target.value); changed(); } })
+        : h('input', { class: 'input input--s', id: id, type: 'text', maxlength: max, value: value || '', oninput: function (e) { oninput(e.target.value); changed(); } });
+      if (long) control.value = value || '';
+      return h('div', { class: 'mini' }, [h('label', { for: id, text: label }), control]);
+    }
+    function reorder(delta) {
+      var to = index + delta;
+      if (to < 0 || to >= list.length) return;
+      list.splice(to, 0, list.splice(index, 1)[0]);
+      state.images.history = list; saveImages('Order changed');
+    }
+    return h('div', { class: 'photo' }, [
+      h('div', { class: 'media' }, [h('img', { src: item.src, alt: '', loading: 'lazy' })]),
+      textField('Year (for example 1968)', item.year, function (v) { item.year = v; }, 20),
+      textField('Caption (English)', item.caption.en, function (v) { item.caption.en = v; }, 300, true),
+      textField('Caption (Dutch)', item.caption.nl, function (v) { item.caption.nl = v; }, 300, true),
+      h('div', { class: 'row-actions' }, [
+        iconBtn('Move earlier', '\u2190', function () { reorder(-1); }, { disabled: index === 0 }),
+        iconBtn('Move later', '\u2192', function () { reorder(1); }, { disabled: index === list.length - 1 }),
+        fileButton('Replace', function (f) {
+          upload(f).then(function (res) { item.src = res.src; state.images.history = list; return saveImages('Photo replaced'); })
+            .catch(function (err) { photoStatus(err.message, 'is-dirty'); });
+        }),
+        h('button', {
+          class: 'btn btn--danger btn--small', type: 'button', text: 'Remove',
+          onclick: function () {
+            if (!window.confirm('Remove this photo from the "Over the years" page?')) return;
+            list.splice(index, 1); state.images.history = list; saveImages('Photo removed');
+          }
+        })
+      ])
+    ]);
+  }
+
   function galleryList() {
     return Array.isArray(state.images.gallery) ? state.images.gallery : JSON.parse(JSON.stringify(DEFAULT_GALLERY));
   }
@@ -609,8 +662,22 @@
   function renderPhotos() {
     var list = galleryList();
     fill($('#gallery-editor'), list.length ? list.map(function (item, i) { return galleryCard(list, item, i); }) : [h('p', { class: 'empty', text: 'The gallery is empty.' })]);
+    var past = historyList();
+    fill($('#history-editor'), past.length ? past.map(function (item, i) { return historyCard(past, item, i); }) : [h('p', { class: 'empty', text: 'No old photos yet.' })]);
     fill($('#slot-editor'), SLOTS.map(slotCard));
   }
+
+  $('#history-add').addEventListener('change', function (e) {
+    var file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    upload(file).then(function (res) {
+      var list = historyList();
+      list.push({ src: res.src, year: '', caption: { en: '', nl: '' } });
+      state.images.history = list;
+      return saveImages('Photo added. Now add the year and a caption.');
+    }).catch(function (err) { photoStatus(err.message, 'is-dirty'); });
+  });
 
   $('#gallery-add').addEventListener('change', function (e) {
     var file = e.target.files[0];
@@ -669,6 +736,10 @@
       ['about.place.title', 'The place: heading'],
       ['about.place.text', 'The place: text', true]
     ]],
+    ['Over the years page', [
+      ['history.title', 'Large heading at the top'],
+      ['history.lede', 'Text under the heading', true]
+    ]],
     ['About page: owner story', [
       ['about.story.title', 'Heading'],
       ['about.story.text', 'The story. Leave an empty line between paragraphs. Once you save your own text here, the "placeholder" label disappears from the website.', true]
@@ -685,9 +756,9 @@
       if (el.hasAttribute('data-text-multi')) return $all('p', el).map(function (p) { return p.textContent.trim(); }).join('\n\n');
       return el.textContent.trim();
     }
-    return Promise.all([page('/'), page('/nl/'), page('/about.html'), page('/nl/over-ons.html'), page('/vacancies.html'), page('/nl/vacatures.html')])
+    return Promise.all([page('/'), page('/nl/'), page('/about.html'), page('/nl/over-ons.html'), page('/vacancies.html'), page('/nl/vacatures.html'), page('/over-the-years.html'), page('/nl/door-de-jaren.html')])
       .then(function (docs) {
-        docs.slice(0, 4).forEach(function (doc, i) {
+        docs.slice(0, 4).concat(docs.slice(6, 8)).forEach(function (doc, i) {
           var lang = i % 2 ? 'nl' : 'en';
           $all('[data-text]', doc).forEach(function (el) {
             var key = el.getAttribute('data-text');

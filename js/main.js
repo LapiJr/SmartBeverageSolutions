@@ -221,7 +221,7 @@ var HOURS = [
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth >= 960 && toggle.getAttribute('aria-expanded') === 'true') close(false);
+      if (window.innerWidth >= 1100 && toggle.getAttribute('aria-expanded') === 'true') close(false);
     });
   }
 
@@ -485,6 +485,27 @@ var HOURS = [
     applyJobs(settings.jobs);
   }
 
+  // "Vienna over the years" page: photos, years and captions from the admin portal.
+  function applyHistory(images) {
+    var list = $('[data-history]');
+    if (!list || !images || !Array.isArray(images.history)) return;
+    var slots = images.slots || {};
+    if (!images.history.length) {
+      list.innerHTML = '<li class="history-empty"><p>' + (lang === 'nl' ? 'De foto\u2019s komen binnenkort.' : 'The photos are coming soon.') + '</p></li>';
+      return;
+    }
+    list.innerHTML = images.history.map(function (item) {
+      var file = item.src.split('/').pop();
+      var src = slots[file] && item.src.indexOf('/images/') === 0 ? '/api/img/' + slots[file] : item.src;
+      var caption = (item.caption && item.caption[lang]) || '';
+      var alt = caption || (lang === 'nl' ? 'Oude foto van Vienna Konditorei' : 'Old photo of Vienna Konditorei');
+      return '<li class="history-item reveal is-visible"><figure><div class="media ratio-wide"><img src="' + escapeHtml(src) +
+        '" alt="' + escapeHtml(alt).replace(/"/g, '&quot;') + '" width="1600" height="1200" loading="lazy" decoding="async"></div><figcaption>' +
+        (item.year ? '<span class="history-year">' + escapeHtml(item.year) + '</span>' : '') +
+        (caption ? '<p>' + escapeHtml(caption) + '</p>' : '') + '</figcaption></figure></li>';
+    }).join('');
+  }
+
   function applySite(site) {
     if (!site) return;
     if (site.menu && site.menu.categories) {
@@ -494,6 +515,7 @@ var HOURS = [
       initMenuNav();
     }
     applyImages(site.images);
+    applyHistory(site.images);
     applySettings(site.settings);
   }
 

@@ -29,6 +29,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://viennakonditorei.netlify.app/over-the-years.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://viennakonditorei.netlify.app/over-the-years.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://viennakonditorei.netlify.app/nl/door-de-jaren.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://viennakonditorei.netlify.app/over-the-years.html"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://viennakonditorei.netlify.app/nl/door-de-jaren.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://viennakonditorei.netlify.app/over-the-years.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://viennakonditorei.netlify.app/nl/door-de-jaren.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://viennakonditorei.netlify.app/over-the-years.html"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://viennakonditorei.netlify.app/menu.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://viennakonditorei.netlify.app/menu.html"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://viennakonditorei.netlify.app/nl/menu.html"/>
