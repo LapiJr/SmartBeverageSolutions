@@ -402,8 +402,11 @@ export default async (req, context) => {
       const pdf = await buildMenuPdf(await currentMenu(), lang);
       return new Response(pdf, {
         headers: {
+          // "inline" opens the menu in the browser's own PDF viewer (with its download and print
+          // buttons). A forced download would open in whatever app the computer uses for PDFs,
+          // which on some Windows computers is Word.
           'Content-Type': 'application/pdf',
-          'Content-Disposition': `attachment; filename="vienna-konditorei-menu-${lang}.pdf"`,
+          'Content-Disposition': `inline; filename="vienna-konditorei-menu-${lang}.pdf"`,
           'Cache-Control': 'public, max-age=0, must-revalidate',
           'Netlify-CDN-Cache-Control': 'public, s-maxage=60',
         },
