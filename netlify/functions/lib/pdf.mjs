@@ -2,7 +2,7 @@
 //   page 1 (food):   Breakfast, Toasties, Cakes  |  Sandwiches, Paninis, Salads
 //   page 2 (drinks): Hot drinks, Bites           |  Cold drinks, Juices, Snacks
 // Every page has the VIENNA KONDITOREI header, two columns with a red line between
-// them, and the QR code with @viennakonditorei at the bottom.
+// them, and the QR code with @vienna.konditorei at the bottom.
 // It always uses the current menu data, so new items and prices appear automatically.
 // Categories added in the admin portal are placed in the column with the most room.
 import PDFDocument from 'pdfkit';
@@ -25,8 +25,8 @@ const COL_BOTTOM = 752;  // above the QR code
 const MIN_SCALE = 0.72;
 const MAX_SCALE = 1.1;
 
-const QR_URL = 'https://instagram.com/viennakonditorei';
-const HANDLE = '@VIENNAKONDITOREI';
+const QR_URL = 'https://www.instagram.com/vienna.konditorei/';
+const HANDLE = '@VIENNA.KONDITOREI';
 
 // The card's layout. "id" is a whole category; "id:n" is only group n of that
 // category, shown as its own small section (like Bites and Snacks on the card).
