@@ -95,7 +95,7 @@ Open `js/main.js`. At the top you will find `HOURS`. Change the times there and 
 footer of every page, on the home page, on the contact page, and in the Google data on the home page.
 
 > The HTML also holds a static copy of the hours for the rare visitor without JavaScript.
-> If you want that copy to match too, search the `.html` files for `08:30` and replace it.
+> If you want that copy to match too, search the `.html` files for `19:00` and replace it.
 
 ### Change menu prices or items
 The easy way is the **Menu** tab in the admin portal. The file below is the starting menu, used
@@ -225,7 +225,7 @@ Netlify finds the four forms automatically when the site is deployed:
 ## Placeholders still to fill in
 
 - **Opening hours** in `js/main.js` (now an example: Mon to Fri 08:30 to 19:00, Sat 09:00 to 19:00,
-  Sun 10:00 to 18:00). Also update the static copy in the HTML, see above.
+  19:00, Sunday 18:00). Also update the static copy in the HTML, see above.
 - **Email address:** none is shown. If you want one, add it in all pages (footer and contact page)
   and in the JSON-LD on both home pages.
 - **Photos:** full size versions of the two real photos, and all remaining placeholders (see the

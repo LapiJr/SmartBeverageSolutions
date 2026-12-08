@@ -9,25 +9,19 @@
    They are shown in the footer of every page, on the home page and on the
    contact page, and copied into the Google data (JSON-LD) on the home page.
    Use 24 hour times. Set opens to null for a day you are closed.
-   PLACEHOLDER: these hours are an example. Please confirm the real hours.
+   Vienna opens at 08:00 every day. PLACEHOLDER: the closing times still need to be confirmed.
    -------------------------------------------------------------------------- */
 var HOURS = [
   {
-    days: { en: 'Monday to Friday', nl: 'Maandag t/m vrijdag' },
-    schemaDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-    opens: '08:30',
-    closes: '19:00'
-  },
-  {
-    days: { en: 'Saturday', nl: 'Zaterdag' },
-    schemaDays: ['Saturday'],
-    opens: '09:00',
+    days: { en: 'Monday to Saturday', nl: 'Maandag t/m zaterdag' },
+    schemaDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '08:00',
     closes: '19:00'
   },
   {
     days: { en: 'Sunday', nl: 'Zondag' },
     schemaDays: ['Sunday'],
-    opens: '10:00',
+    opens: '08:00',
     closes: '18:00'
   }
 ];

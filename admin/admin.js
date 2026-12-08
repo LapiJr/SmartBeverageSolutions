@@ -712,10 +712,10 @@
      ------------------------------------------------------------------------ */
   var DAY_LABELS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   var DEFAULT_WEEK = [
-    { closed: false, opens: '08:30', closes: '19:00' }, { closed: false, opens: '08:30', closes: '19:00' },
-    { closed: false, opens: '08:30', closes: '19:00' }, { closed: false, opens: '08:30', closes: '19:00' },
-    { closed: false, opens: '08:30', closes: '19:00' }, { closed: false, opens: '09:00', closes: '19:00' },
-    { closed: false, opens: '10:00', closes: '18:00' }
+    { closed: false, opens: '08:00', closes: '19:00' }, { closed: false, opens: '08:00', closes: '19:00' },
+    { closed: false, opens: '08:00', closes: '19:00' }, { closed: false, opens: '08:00', closes: '19:00' },
+    { closed: false, opens: '08:00', closes: '19:00' }, { closed: false, opens: '08:00', closes: '19:00' },
+    { closed: false, opens: '08:00', closes: '18:00' }
   ];
   // The texts that can be edited: [key, label, long text?]
   var TEXT_GROUPS = [
