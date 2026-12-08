@@ -740,9 +740,9 @@
       ['history.title', 'Large heading at the top'],
       ['history.lede', 'Text under the heading', true]
     ]],
-    ['About page: owner story', [
+    ['About page: the owner', [
       ['about.story.title', 'Heading'],
-      ['about.story.text', 'The story. Leave an empty line between paragraphs. Once you save your own text here, the "placeholder" label disappears from the website.', true]
+      ['about.story.text', 'The story. Leave an empty line between paragraphs.', true]
     ]]
   ];
 

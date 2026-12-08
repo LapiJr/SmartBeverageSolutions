@@ -963,7 +963,9 @@ figcaption {
 }
 .history-empty { color: var(--text-muted); }
 .btn-row--center { justify-content: center; }
-.story-link { margin-top: 1.5rem; }
+.story-credit { margin-top: 1.75rem; }
+.story-link { margin-top: 0.5rem; }
+[data-story] .accent { margin-bottom: 1.25rem; color: var(--vienna-red); }
 
 /* --------------------------------------------------------------------------
    Vacancies

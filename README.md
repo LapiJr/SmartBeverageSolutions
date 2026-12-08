@@ -80,7 +80,6 @@ include the server part.
   The same goes for the hours in `js/main.js` and the texts and jobs written in the HTML pages:
   they are the starting point, and what is saved in the portal wins.
 - Special days show under the normal hours from two months before the date and disappear afterwards.
-- When the owner story is saved in the portal, the "placeholder" label disappears from the About page.
 - Uploaded photos are stored by Netlify (Blobs), not in the `/images/` folder.
 - Costs: all of this fits in Netlify's free plan for a cafe website.
 
@@ -166,7 +165,7 @@ temporary stock photos, Unsplash works well (search terms are suggested).
 | `about-cakes.jpg` | 1200 x 1500 | About | Cakes in the counter |
 | `about-coffee.jpg` | 1200 x 1500 | About | Barista at work |
 | `about-terrace.jpg` | 1200 x 1500 | About | Terrace |
-| `about-team.jpg` | 1200 x 1500 | About, owner story | Owner or team |
+| `about-team.jpg` | 1200 x 1500 | About, the owner | A photo of Ali |
 | `vacancies-team.jpg` | 1200 x 1500 | Vacancies | Team member at work |
 | `contact-cafe.jpg` | 1200 x 1500 | Contact | Front of the cafe |
 | `og-image.jpg` | 1200 x 630 | Shown when the site is shared on WhatsApp, Facebook etc. | Your best photo with some calm space |
@@ -235,8 +234,6 @@ Netlify finds the four forms automatically when the site is deployed:
   `NETLIFY_API_TOKEN` (see "Admin portal").
 - **Short description of the cafe** on the home page (marked `PLACEHOLDER` in `index.html` and
   `nl/index.html`).
-- **Owner story** on the About page (`about.html`, `nl/over-ons.html`), the block marked
-  "Placeholder: owner story".
 - **Vacancies:** the job titles, hours and descriptions, and the "What you can expect" list
   (`vacancies.html`, `nl/vacatures.html`).
 - **Privacy statement:** marked as a draft. Add the legal company name and KvK number, the date, and
