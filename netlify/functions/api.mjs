@@ -403,7 +403,7 @@ export default async (req, context) => {
       return new Response(pdf, {
         headers: {
           'Content-Type': 'application/pdf',
-          'Content-Disposition': `inline; filename="vienna-konditorei-menu-${lang}.pdf"`,
+          'Content-Disposition': `attachment; filename="vienna-konditorei-menu-${lang}.pdf"`,
           'Cache-Control': 'public, max-age=0, must-revalidate',
           'Netlify-CDN-Cache-Control': 'public, s-maxage=60',
         },
