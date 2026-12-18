@@ -25,6 +25,11 @@
     return el;
   }
 
+  var IMG_V = '20261218'; // bump to make browsers fetch replaced photos in /images/
+  function withVersion(src) {
+    return src.indexOf('/images/') === 0 && src.indexOf('?') < 0 ? src + '?v=' + IMG_V : src;
+  }
+
   function api(path, options) {
     options = options || {};
     var headers = Object.assign({ 'X-Requested-With': 'vk-admin' }, options.headers || {});
@@ -531,7 +536,7 @@
     var file = slot[0];
     var key = state.images.slots[file];
     var card = h('div', { class: 'photo' }, [
-      h('div', { class: 'media' }, [h('img', { src: key ? '/api/img/' + key : '/images/' + file, alt: '', loading: 'lazy' })]),
+      h('div', { class: 'media' }, [h('img', { src: key ? '/api/img/' + key : withVersion('/images/' + file), alt: '', loading: 'lazy' })]),
       h('p', { class: 'photo-label', text: slot[1] }),
       h('p', { class: 'photo-size', text: 'Best size: ' + slot[2] }),
       h('div', { class: 'row-actions' }, [
@@ -555,7 +560,7 @@
 
   function galleryCard(list, item, index) {
     var file = item.src.split('/').pop();
-    var src = item.src.indexOf('/images/') === 0 && state.images.slots[file] ? '/api/img/' + state.images.slots[file] : item.src;
+    var src = item.src.indexOf('/images/') === 0 && state.images.slots[file] ? '/api/img/' + state.images.slots[file] : withVersion(item.src);
     var saveSoon;
     function altField(lang, label) {
       var id = 'g' + (++uid);
@@ -633,7 +638,7 @@
       state.images.history = list; saveImages('Order changed');
     }
     return h('div', { class: 'photo' }, [
-      h('div', { class: 'media' }, [h('img', { src: item.src, alt: '', loading: 'lazy' })]),
+      h('div', { class: 'media' }, [h('img', { src: withVersion(item.src), alt: '', loading: 'lazy' })]),
       textField('Year (for example 1968)', item.year, function (v) { item.year = v; }, 20),
       textField('Caption (English)', item.caption.en, function (v) { item.caption.en = v; }, 300, true),
       textField('Caption (Dutch)', item.caption.nl, function (v) { item.caption.nl = v; }, 300, true),

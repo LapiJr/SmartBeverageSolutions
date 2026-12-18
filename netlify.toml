@@ -46,12 +46,13 @@
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
 
-# Images: cache for a week. If you replace a photo and want it to show right away,
-# give the new file a new name (for example hero-cafe-2.jpg) and update the HTML.
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    # Browsers check for a newer version on every visit (a quick "not changed" answer when it is the
+    # same), so a replaced photo shows right away. Photos uploaded in the admin portal are cached
+    # for a year, because every upload gets a new name.
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/favicon.svg"

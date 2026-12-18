@@ -46,6 +46,11 @@ var HOURS = [
     try { return window.localStorage.getItem(key); } catch (e) { return null; }
   }
 
+  var IMG_V = '20261218'; // bump to make browsers fetch replaced photos in /images/
+  function withVersion(src) {
+    return src.indexOf('/images/') === 0 && src.indexOf('?') < 0 ? src + '?v=' + IMG_V : src;
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -385,7 +390,7 @@ var HOURS = [
     if (!images) return;
     var slots = images.slots || {};
     $all('img[src^="/images/"]').forEach(function (img) {
-      var file = img.getAttribute('src').split('/').pop();
+      var file = img.getAttribute('src').split('/').pop().split('?')[0];
       if (slots[file]) img.src = '/api/img/' + slots[file];
     });
     var gallery = $('[data-gallery]');
@@ -393,7 +398,7 @@ var HOURS = [
     if (gallery && Array.isArray(images.gallery) && images.gallery.length) {
       gallery.innerHTML = images.gallery.map(function (g) {
         var file = g.src.split('/').pop();
-        var src = slots[file] && g.src.indexOf('/images/') === 0 ? '/api/img/' + slots[file] : g.src;
+        var src = slots[file] && g.src.indexOf('/images/') === 0 ? '/api/img/' + slots[file] : withVersion(g.src);
         var alt = (g.alt && g.alt[lang]) || '';
         return '<li class="reveal is-visible"><div class="media"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt).replace(/"/g, '&quot;') +
           '" width="1200" height="1200" loading="lazy" decoding="async"></div></li>';
@@ -491,7 +496,7 @@ var HOURS = [
     }
     list.innerHTML = images.history.map(function (item) {
       var file = item.src.split('/').pop();
-      var src = slots[file] && item.src.indexOf('/images/') === 0 ? '/api/img/' + slots[file] : item.src;
+      var src = slots[file] && item.src.indexOf('/images/') === 0 ? '/api/img/' + slots[file] : withVersion(item.src);
       var caption = (item.caption && item.caption[lang]) || '';
       var alt = caption || (lang === 'nl' ? 'Oude foto van Vienna Konditorei' : 'Old photo of Vienna Konditorei');
       return '<li class="history-item reveal is-visible"><figure><div class="media ratio-wide"><img src="' + escapeHtml(src) +
