@@ -138,10 +138,14 @@ with
 
 ## Images
 
-Two real photos are in place (the terrace and the Vienna coffee cup, used for `hero-cafe.jpg`,
-`gallery-4.jpg`, `about-terrace.jpg`, `og-image.jpg`, `highlight-coffee.jpg`, `gallery-3.jpg` and
-`insta-1.jpg`). They come from small screenshots, so please replace them with the full size originals.
-All other images are clearly labelled placeholders (a beige card with the file name and the ideal size).
+Photos of Vienna are now in every spot on the website, except these, which still show a labelled
+placeholder (a beige card with the file name and the ideal size):
+
+- `about-team.jpg`: a photo of Ali, next to the owner story on the About page
+- `history-1.jpg` to `history-4.jpg`: old photos for the "Over the years" page
+
+`gallery-4.jpg`, `about-terrace.jpg`, `insta-1.jpg` and `og-image.jpg` still use the two first photos (the
+terrace and the coffee cup), which came from small screenshots. Full size versions would look sharper.
 
 The easy way to change photos is the **Photos** tab in the admin portal. You can also replace each file in `/images/` with a real photo **using the same file name**, ideally at the size
 below, saved as JPG at about 75 to 80 percent quality. Photos of your own cafe will look best. For
@@ -228,8 +232,9 @@ Netlify finds the four forms automatically when the site is deployed:
   Sunday 18:00) are still an example. Change them in the Hours tab of the admin portal.
 - **Email address:** none is shown. If you want one, add it in all pages (footer and contact page)
   and in the JSON-LD on both home pages.
-- **Photos:** full size versions of the two real photos, and all remaining placeholders (see the
-  table above). Use the Photos tab in the admin portal.
+- **Photos:** a photo of Ali for the About page, old photos for the "Over the years" page, and full
+  size versions of the terrace and coffee cup photos (see "Images" above). Use the Photos tab in the
+  admin portal.
 - **Admin portal settings** in Netlify: `ADMIN_PASSWORD_MUSTAFA` and
   `NETLIFY_API_TOKEN` (see "Admin portal").
 - **Short description of the cafe** on the home page (marked `PLACEHOLDER` in `index.html` and

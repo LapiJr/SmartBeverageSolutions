@@ -438,12 +438,12 @@
     ['contact-cafe.jpg', 'Contact', '1200 x 1500, tall']
   ];
   var DEFAULT_GALLERY = [
-    { src: '/images/gallery-1.jpg', alt: { en: 'The cafe interior with wooden tables', nl: 'Het interieur van het café met houten tafels' } },
+    { src: '/images/gallery-1.jpg', alt: { en: 'The terrace on the Plaats with its red chairs', nl: 'Het terras op de Plaats met de rode stoelen' } },
     { src: '/images/gallery-2.jpg', alt: { en: 'A slice of cake on a small plate', nl: 'Een punt taart op een schoteltje' } },
     { src: '/images/gallery-3.jpg', alt: { en: 'Espresso being poured', nl: 'Espresso die wordt gezet' } },
     { src: '/images/gallery-4.jpg', alt: { en: 'The sunny terrace with a view over the Hofvijver', nl: 'Het zonnige terras met uitzicht op de Hofvijver' } },
-    { src: '/images/gallery-5.jpg', alt: { en: 'A sandwich on sourdough bread', nl: 'Een broodje op zuurdesembrood' } },
-    { src: '/images/gallery-6.jpg', alt: { en: 'The pastry counter', nl: 'De vitrine met gebak' } }
+    { src: '/images/gallery-5.jpg', alt: { en: 'A toasted panini on the terrace', nl: 'Een warme panini op het terras' } },
+    { src: '/images/gallery-6.jpg', alt: { en: 'Croissants, pastries and coffee on the terrace', nl: 'Croissants, gebak en koffie op het terras' } }
   ];
 
   // Photo messages show at the top of the tab and in a bar at the bottom of the screen,
