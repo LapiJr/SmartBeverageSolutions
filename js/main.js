@@ -389,7 +389,8 @@ var HOURS = [
       if (slots[file]) img.src = '/api/img/' + slots[file];
     });
     var gallery = $('[data-gallery]');
-    if (gallery && Array.isArray(images.gallery)) {
+    // An empty gallery in the portal falls back to the photos built into the page.
+    if (gallery && Array.isArray(images.gallery) && images.gallery.length) {
       gallery.innerHTML = images.gallery.map(function (g) {
         var file = g.src.split('/').pop();
         var src = slots[file] && g.src.indexOf('/images/') === 0 ? '/api/img/' + slots[file] : g.src;

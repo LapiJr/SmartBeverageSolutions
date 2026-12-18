@@ -656,12 +656,13 @@
   }
 
   function galleryList() {
-    return Array.isArray(state.images.gallery) ? state.images.gallery : JSON.parse(JSON.stringify(DEFAULT_GALLERY));
+    // An empty gallery shows the website's own photos, so start from those.
+    return Array.isArray(state.images.gallery) && state.images.gallery.length ? state.images.gallery : JSON.parse(JSON.stringify(DEFAULT_GALLERY));
   }
 
   function renderPhotos() {
     var list = galleryList();
-    fill($('#gallery-editor'), list.length ? list.map(function (item, i) { return galleryCard(list, item, i); }) : [h('p', { class: 'empty', text: 'The gallery is empty.' })]);
+    fill($('#gallery-editor'), list.length ? list.map(function (item, i) { return galleryCard(list, item, i); }) : [h('p', { class: 'empty', text: 'The gallery is empty, so the website shows its own six photos.' })]);
     var past = historyList();
     fill($('#history-editor'), past.length ? past.map(function (item, i) { return historyCard(past, item, i); }) : [h('p', { class: 'empty', text: 'No old photos yet.' })]);
     fill($('#slot-editor'), SLOTS.map(slotCard));
