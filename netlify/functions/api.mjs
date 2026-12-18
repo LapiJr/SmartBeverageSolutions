@@ -5,7 +5,7 @@
 //
 // Data lives in Netlify Blobs. Settings are environment variables in Netlify:
 //   ADMIN_PASSWORD_MUSTAFA                     first password for the admin account
-//   NETLIFY_API_TOKEN                          lets the portal read form submissions
+//   NETLIFY_API_TOKEN (optional)               also shows form messages sent before the portal kept its own copy
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import defaultMenu from './lib/default-menu.mjs';
@@ -24,6 +24,8 @@ const FORM_NAMES = ['contact-en', 'contact-nl', 'application-en', 'application-n
 
 const data = () => getStore({ name: 'vienna', consistency: 'strong' });
 const images = () => getStore({ name: 'vienna-images', consistency: 'strong' });
+const formsStore = () => getStore({ name: 'vienna-forms', consistency: 'strong' }); // filled by submission-created.mjs
+const filesStore = () => getStore({ name: 'vienna-files', consistency: 'strong' }); // CVs
 
 // ---------------------------------------------------------------------------
 // Small helpers
@@ -359,32 +361,84 @@ async function siteForms(context) {
 
 const HIDDEN_FIELDS = new Set(['bot-field', 'form-name', 'ip', 'user_agent', 'referrer']);
 
+// Applications and messages come from our own copy (saved by submission-created.mjs when a
+// form is sent). If NETLIFY_API_TOKEN is set, messages that are only in Netlify Forms (sent
+// before our copy existed) are added as well.
 async function listSubmissions(context) {
-  const forms = await siteForms(context);
-  if (!forms) return json({ configured: false, applications: [], messages: [] });
   const applications = [];
   const messages = [];
-  await Promise.all(forms.map(async (form) => {
-    const rows = await netlify(`/forms/${form.id}/submissions?per_page=100`);
-    for (const row of rows) {
-      const fields = {};
-      for (const [k, v] of Object.entries(row.data || {})) if (!HIDDEN_FIELDS.has(k)) fields[k] = v;
-      const entry = { id: row.id, form: form.name, lang: form.name.endsWith('-nl') ? 'nl' : 'en', created_at: row.created_at, data: fields };
-      (form.name.startsWith('application') ? applications : messages).push(entry);
+  const seen = new Set();
+  const add = (entry) => {
+    if (seen.has(entry.id)) return;
+    seen.add(entry.id);
+    (entry.form.startsWith('application') ? applications : messages).push(entry);
+  };
+
+  const store = formsStore();
+  const { blobs } = await store.list();
+  const saved = await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })));
+  for (const row of saved) {
+    if (!row || !row.form) continue;
+    const data = { ...row.data };
+    if (data.cv && typeof data.cv === 'object') {
+      data.cv = data.cv.stored
+        ? { url: '/api/admin/cv/' + row.id, filename: data.cv.filename }
+        : (data.cv.url ? { url: data.cv.url, filename: data.cv.filename } : null);
     }
-  }));
+    add({ id: row.id, form: row.form, lang: row.form.endsWith('-nl') ? 'nl' : 'en', created_at: row.created_at, data });
+  }
+
+  let netlifyForms = null;
+  try { netlifyForms = await siteForms(context); } catch (err) { console.error('Netlify Forms not readable', err); }
+  if (netlifyForms) {
+    await Promise.all(netlifyForms.map(async (form) => {
+      const rows = await netlify(`/forms/${form.id}/submissions?per_page=100`).catch(() => []);
+      for (const row of rows) {
+        const fields = {};
+        for (const [k, v] of Object.entries(row.data || {})) if (!HIDDEN_FIELDS.has(k)) fields[k] = v;
+        add({ id: row.id, form: form.name, lang: form.name.endsWith('-nl') ? 'nl' : 'en', created_at: row.created_at, data: fields });
+      }
+    }));
+  }
+
   const newest = (a, b) => String(b.created_at).localeCompare(String(a.created_at));
-  return json({ configured: true, applications: applications.sort(newest), messages: messages.sort(newest) });
+  return json({ configured: true, netlifyForms: !!netlifyForms, applications: applications.sort(newest), messages: messages.sort(newest) });
 }
 
 async function deleteSubmission(id, context) {
-  if (!/^[a-f0-9]{8,40}$/i.test(id)) return fail(400, 'Unknown submission.');
-  const forms = await siteForms(context);
-  if (!forms) return fail(400, 'Form access is not set up yet.');
-  const row = await netlify(`/submissions/${id}`);
-  if (!forms.some((f) => f.id === row.form_id)) return fail(404, 'Unknown submission.');
-  await netlify(`/submissions/${id}`, { method: 'DELETE' });
-  return json({ ok: true });
+  if (!/^[A-Za-z0-9-]{8,40}$/.test(id)) return fail(400, 'Unknown submission.');
+  let found = false;
+  if (await formsStore().get(id)) {
+    await formsStore().delete(id);
+    await filesStore().delete(id);
+    found = true;
+  }
+  // Also remove it from Netlify Forms, when the portal can reach it.
+  try {
+    const forms = await siteForms(context);
+    if (forms && /^[a-f0-9]{8,40}$/i.test(id)) {
+      const row = await netlify(`/submissions/${id}`).catch(() => null);
+      if (row && forms.some((f) => f.id === row.form_id)) {
+        await netlify(`/submissions/${id}`, { method: 'DELETE' });
+        found = true;
+      }
+    }
+  } catch (err) { console.error('Netlify Forms delete failed', err); }
+  return found ? json({ ok: true }) : fail(404, 'Unknown submission.');
+}
+
+async function serveCv(id) {
+  if (!/^[A-Za-z0-9-]{8,40}$/.test(id)) return fail(404, 'Not found.');
+  const found = await filesStore().getWithMetadata(id, { type: 'arrayBuffer' });
+  if (!found) return fail(404, 'This CV is no longer stored.');
+  const name = String(found.metadata?.filename || 'cv.pdf').replace(/[^\w .()-]/g, '');
+  return new Response(found.data, {
+    headers: {
+      'Content-Type': found.metadata?.type || 'application/pdf',
+      'Content-Disposition': `inline; filename="${name}"`,
+      'Cache-Control': 'private, no-store',
+    },
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -467,6 +521,7 @@ export default async (req, context) => {
 
       if (route === 'submissions' && method === 'GET') return listSubmissions(context);
       if (route.startsWith('submissions/') && method === 'DELETE') return deleteSubmission(route.slice(12), context);
+      if (route.startsWith('cv/') && method === 'GET') return serveCv(route.slice(3));
     }
 
     return fail(404, 'Not found.');

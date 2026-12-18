@@ -129,7 +129,7 @@
   function fileLink(value) {
     if (!value) return null;
     var url = typeof value === 'string' ? value : value.url;
-    if (!url || !/^https:\/\//.test(url)) return null;
+    if (!url || !(/^https:\/\//.test(url) || url.indexOf('/api/admin/cv/') === 0)) return null;
     return { url: url, name: (typeof value === 'object' && value.filename) || 'CV' };
   }
 
@@ -216,21 +216,13 @@
     fill(apps, [h('p', { class: 'empty', text: 'Loading…' })]);
     fill(msgs, [h('p', { class: 'empty', text: 'Loading…' })]);
     api('/api/admin/submissions').then(function (data) {
-      if (!data.configured) {
-        var note = function () {
-          return h('p', { class: 'notice' }, ['Form access is not set up yet. Add the ', h('strong', { text: 'NETLIFY_API_TOKEN' }),
-            ' setting in Netlify (see the README, "Admin portal") and reload this page.']);
-        };
-        fill(apps, [note()]); fill(msgs, [note()]);
-        return;
-      }
       $('#count-applications').textContent = data.applications.length || '';
       $('#count-messages').textContent = data.messages.length || '';
       fill(apps, data.applications.length ? data.applications.map(applicationCard) : [h('p', { class: 'empty', text: 'No applications yet.' })]);
       fill(msgs, data.messages.length ? data.messages.map(messageCard) : [h('p', { class: 'empty', text: 'No messages yet.' })]);
     }).catch(function (err) {
       if (err.status === 401) return;
-      var msg = function () { return h('p', { class: 'notice', text: 'The submissions could not be loaded. Check the NETLIFY_API_TOKEN setting in Netlify, then try again.' }); };
+      var msg = function () { return h('p', { class: 'notice', text: 'The applications and messages could not be loaded. Please reload the page and try again.' }); };
       fill(apps, [msg()]); fill(msgs, [msg()]);
     });
   }
