@@ -427,6 +427,37 @@ async function deleteSubmission(id, context) {
   return found ? json({ ok: true }) : fail(404, 'Unknown submission.');
 }
 
+// The website's forms send their message here first (see initForms in js/main.js).
+const MAX_CV_BYTES = 4 * 1024 * 1024;
+async function receiveForm(req) {
+  let form;
+  try { form = await req.formData(); } catch { return fail(400, 'Not a form.'); }
+  const formName = String(form.get('form-name') || '');
+  if (!FORM_NAMES.includes(formName)) return fail(400, 'Unknown form.');
+  if (String(form.get('bot-field') || '')) return json({ ok: true }); // honeypot filled in: a bot, keep nothing
+  const id = crypto.randomBytes(12).toString('hex');
+  const data = {};
+  let cv = null;
+  for (const [key, value] of form.entries()) {
+    if (HIDDEN_FIELDS.has(key) || key === 'ref') continue;
+    if (typeof value === 'string') data[key] = value.slice(0, 5000);
+    else if (key === 'cv' && value && value.size > 0) cv = value;
+  }
+  if (formName.startsWith('contact') && !(data.name && data.email && data.message)) return fail(400, 'Please fill in all fields.');
+  if (formName.startsWith('application') && !(data['first-name'] && data.email)) return fail(400, 'Please fill in all fields.');
+  if (cv) {
+    const filename = String(cv.name || 'cv.pdf').replace(/[^\w .()-]/g, '').slice(0, 100) || 'cv.pdf';
+    if (cv.size <= MAX_CV_BYTES && /\.pdf$/i.test(filename)) {
+      await filesStore().set(id, await cv.arrayBuffer(), { metadata: { filename, type: 'application/pdf' } });
+      data.cv = { filename, stored: true };
+    } else {
+      data.cv = { filename, stored: false, note: 'too large or not a PDF' };
+    }
+  }
+  await formsStore().setJSON(id, { id, form: formName, created_at: new Date().toISOString(), data });
+  return json({ ok: true, id });
+}
+
 async function serveCv(id) {
   if (!/^[A-Za-z0-9-]{8,40}$/.test(id)) return fail(404, 'Not found.');
   const found = await filesStore().getWithMetadata(id, { type: 'arrayBuffer' });
@@ -479,6 +510,7 @@ export default async (req, context) => {
     }
 
     if (path.startsWith('/api/img/') && method === 'GET') return serveImage(path.slice(9));
+    if (path === '/api/forms' && method === 'POST') return receiveForm(req);
 
     // ---- login ----
     if (path === '/api/login' && method === 'POST') return login(req);

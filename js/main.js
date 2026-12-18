@@ -554,22 +554,59 @@ var HOURS = [
   }
 
   /* ------------------------------------------------------------------------
-     Forms: friendly check on CV size (Netlify accepts up to 8 MB per form)
+     Forms: CV check, and sending to the admin portal and Netlify Forms
      ------------------------------------------------------------------------ */
   function initForms() {
     var input = document.getElementById('cv');
-    if (!input) return;
-    var error = document.getElementById('cv-error');
-    var MAX = 8 * 1024 * 1024;
-    input.addEventListener('change', function () {
-      var file = input.files && input.files[0];
-      var tooBig = file && file.size > MAX;
-      var notPdf = file && !/\.pdf$/i.test(file.name);
-      var msg = '';
-      if (notPdf) msg = lang === 'nl' ? 'Upload je cv als PDF.' : 'Please upload your CV as a PDF.';
-      else if (tooBig) msg = lang === 'nl' ? 'Dit bestand is te groot. Kies een PDF kleiner dan 8 MB.' : 'This file is too large. Please choose a PDF under 8 MB.';
-      input.setCustomValidity(msg);
-      if (error) { error.textContent = msg; error.hidden = !msg; }
+    if (input) {
+      var error = document.getElementById('cv-error');
+      var MAX = 4 * 1024 * 1024;
+      input.addEventListener('change', function () {
+        var file = input.files && input.files[0];
+        var tooBig = file && file.size > MAX;
+        var notPdf = file && !/\.pdf$/i.test(file.name);
+        var msg = '';
+        if (notPdf) msg = lang === 'nl' ? 'Upload je cv als PDF.' : 'Please upload your CV as a PDF.';
+        else if (tooBig) msg = lang === 'nl' ? 'Dit bestand is te groot. Kies een PDF kleiner dan 4 MB.' : 'This file is too large. Please choose a PDF under 4 MB.';
+        input.setCustomValidity(msg);
+        if (error) { error.textContent = msg; error.hidden = !msg; }
+      });
+    }
+
+    // On send: save the message for the admin portal first, then send the same message to
+    // Netlify Forms (which also sends the email notifications), then show the thank-you page.
+    // Without JavaScript the form still goes to Netlify Forms the normal way.
+    if (!window.fetch || !window.FormData) return;
+    $all('form[name^="contact-"], form[name^="application-"]').forEach(function (form) {
+      var sending = false;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (sending) return;
+        if (form.checkValidity && !form.checkValidity()) { if (form.reportValidity) form.reportValidity(); return; }
+        sending = true;
+        var button = form.querySelector('button[type="submit"]');
+        var label = button ? button.textContent : '';
+        if (button) { button.disabled = true; button.textContent = lang === 'nl' ? 'Bezig met versturen\u2026' : 'Sending\u2026'; }
+        var done = function () { window.location.href = form.getAttribute('action') || '/'; };
+
+        fetch('/api/forms', { method: 'POST', body: new FormData(form) })
+          .then(function (res) { return res.ok ? res.json() : {}; })
+          .catch(function () { return {}; })
+          .then(function (saved) {
+            var ref = form.querySelector('input[name="ref"]');
+            if (ref && saved && saved.id) ref.value = saved.id;
+            return fetch('/', { method: 'POST', body: new FormData(form) })
+              .then(function (res) { return { saved: !!(saved && saved.id), netlify: res.ok }; })
+              .catch(function () { return { saved: !!(saved && saved.id), netlify: false }; });
+          })
+          .then(function (r) {
+            if (r.saved || r.netlify) return done();
+            // Both failed: let the browser send the form the normal way.
+            sending = false;
+            if (button) { button.disabled = false; button.textContent = label; }
+            HTMLFormElement.prototype.submit.call(form);
+          });
+      });
     });
   }
 

@@ -119,6 +119,7 @@
     <div class="form-wrap">
       <form class="form" name="application-en" method="POST" action="/thank-you.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="application-en">
+        <input type="hidden" name="ref" value="">
         <p class="hp"><label>Do not fill this in: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="form-row">
           <div class="field"><label for="first-name">First name <span class="req" aria-hidden="true">*</span></label><input class="input" id="first-name" name="first-name" type="text" autocomplete="given-name" required></div>
@@ -156,7 +157,7 @@
         </div>
         <div class="field">
           <label for="cv">Your CV</label>
-          <span class="hint" id="cv-hint">PDF, up to 8 MB</span>
+          <span class="hint" id="cv-hint">PDF, up to 4 MB</span>
           <input class="input" id="cv" name="cv" type="file" accept=".pdf,application/pdf" aria-describedby="cv-hint cv-error">
           <p class="form-error" id="cv-error" role="alert" hidden></p>
         </div>

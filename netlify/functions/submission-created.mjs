@@ -20,10 +20,13 @@ export const handler = async (event) => {
   try { payload = JSON.parse(event.body || '{}').payload; } catch { return { statusCode: 400, body: 'Bad request' }; }
   if (!payload || !FORM_NAMES.includes(payload.form_name)) return { statusCode: 200, body: 'Not one of our forms' };
 
-  const id = cleanId(payload.id);
+  const ref = String((payload.data && payload.data.ref) || '');
+  const id = /^[a-f0-9]{24}$/.test(ref) ? ref : cleanId(payload.id);
+  const forms = getStore({ name: 'vienna-forms' });
+  if (await forms.get(id)) return { statusCode: 200, body: 'Already saved by the website' };
   const data = {};
   for (const [key, value] of Object.entries(payload.data || {})) {
-    if (HIDDEN_FIELDS.has(key)) continue;
+    if (HIDDEN_FIELDS.has(key) || key === 'ref') continue;
     data[key] = typeof value === 'string' ? value.slice(0, 5000) : value;
   }
 
@@ -37,7 +40,7 @@ export const handler = async (event) => {
         const res = await fetch(file.url);
         const buf = res.ok ? await res.arrayBuffer() : null;
         if (buf && buf.byteLength > 0 && buf.byteLength <= MAX_CV_BYTES) {
-          await getStore({ name: 'vienna-files', consistency: 'strong' })
+          await getStore({ name: 'vienna-files' })
             .set(id, buf, { metadata: { filename, type: res.headers.get('content-type') || 'application/pdf' } });
           data.cv = { filename, stored: true };
         }
@@ -47,7 +50,7 @@ export const handler = async (event) => {
     }
   }
 
-  await getStore({ name: 'vienna-forms', consistency: 'strong' }).setJSON(id, {
+  await forms.setJSON(id, {
     id,
     form: payload.form_name,
     created_at: payload.created_at || new Date().toISOString(),
