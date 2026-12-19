@@ -29,10 +29,11 @@ const QR_URL = 'https://www.instagram.com/vienna.konditorei/';
 const HANDLE = '@VIENNA.KONDITOREI';
 
 // The card's layout. "id" is a whole category; "id:n" is only group n of that
-// category, shown as its own small section (like Bites and Snacks on the card).
+// category, shown as its own small section. Categories not listed here (like Seasonal)
+// go to the column with the most room.
 const PLAN = [
   [['breakfast', 'toasties', 'cakes'], ['sandwiches', 'paninis', 'salads']],
-  [['hot-drinks', 'bites:0'], ['cold-drinks', 'juices', 'bites:1']],
+  [['hot-drinks'], ['cold-drinks', 'juices', 'bites']],
 ];
 // Sub headings the printed card leaves out (the items are listed without them).
 const HIDDEN_GROUP_TITLES = new Set(['tea', 'iced', 'soft drinks']);
@@ -69,6 +70,8 @@ function planSections(menu) {
     const group = (cat.groups || [])[Number(n)];
     usedGroups.add(token);
     if (!group || !group.items || !group.items.length) return null;
+    // a group without its own title is shown under the category's name
+    if (!group.title || !(group.title.en || group.title.nl)) return { kind: 'category', cat, groups: [group] };
     return { kind: 'group', cat, group };
   }
 

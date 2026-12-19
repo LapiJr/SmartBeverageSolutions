@@ -10,6 +10,7 @@ import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import defaultMenu from './lib/default-menu.mjs';
 import { buildMenuPdf } from './lib/pdf.mjs';
+import { applyMenuUpdate, MENU_UPDATE_ID } from './lib/menu-update.mjs';
 
 export const config = { path: ['/api/*', '/menu.pdf', '/nl/menu.pdf'] };
 
@@ -203,6 +204,22 @@ function cleanMenu(input) {
     labels: defaultMenu.labels,
     categories,
   };
+}
+
+// One-time changes to the menu saved in the portal, applied once after they are published.
+// Each update sets exact results, so it does no harm if two requests apply it at the same time.
+let migrationsDone = false;
+async function runMigrations() {
+  if (migrationsDone) return;
+  const store = data();
+  const done = (await store.get('migrations', { type: 'json' })) || {};
+  if (!done[MENU_UPDATE_ID]) {
+    const menu = await store.get('menu', { type: 'json' });
+    if (menu) await store.setJSON('menu', applyMenuUpdate(menu));
+    done[MENU_UPDATE_ID] = new Date().toISOString();
+    await store.setJSON('migrations', done);
+  }
+  migrationsDone = true;
 }
 
 async function currentMenu() {
@@ -481,6 +498,8 @@ export default async (req, context) => {
   const method = req.method;
 
   try {
+    if (path === '/menu.pdf' || path === '/nl/menu.pdf' || path === '/api/site' || path.startsWith('/api/admin/')) await runMigrations();
+
     // ---- public ----
     if (path === '/menu.pdf' || path === '/nl/menu.pdf') {
       const lang = path.startsWith('/nl/') ? 'nl' : 'en';

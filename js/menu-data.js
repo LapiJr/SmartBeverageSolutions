@@ -47,7 +47,7 @@ window.MENU_DATA = {
             },
             {
               "name": "Avocado Toast (sourdough)",
-              "price": 10.0,
+              "price": 10,
               "desc": {
                 "en": "avocado spread + tomato + egg + salad",
                 "nl": "avocadospread + tomaat + ei + salade"
@@ -67,14 +67,6 @@ window.MENU_DATA = {
               "desc": {
                 "en": "croissant with chocolate",
                 "nl": "croissant met chocolade"
-              }
-            },
-            {
-              "name": "Cinnamon Roll",
-              "price": 4.2,
-              "desc": {
-                "en": "with whipped cream +0.50",
-                "nl": "met slagroom +0,50"
               }
             },
             {
@@ -189,18 +181,10 @@ window.MENU_DATA = {
             },
             {
               "name": "Tuna Salad",
-              "price": 11.0,
+              "price": 11,
               "desc": {
                 "en": "tuna + red onion + egg + salad",
                 "nl": "tonijn + rode ui + ei + salade"
-              }
-            },
-            {
-              "name": "Filet American",
-              "price": 11.0,
-              "desc": {
-                "en": "egg + onion + mayonnaise + salad",
-                "nl": "ei + ui + mayonaise + salade"
               }
             },
             {
@@ -221,7 +205,7 @@ window.MENU_DATA = {
             },
             {
               "name": "Goat Cheese & Parma Ham",
-              "price": 13.0,
+              "price": 13,
               "desc": {
                 "en": "honey + walnuts",
                 "nl": "honing + walnoten"
@@ -229,18 +213,10 @@ window.MENU_DATA = {
             },
             {
               "name": "Old Amsterdam Cheese",
-              "price": 12.0,
+              "price": 12,
               "desc": {
                 "en": "bacon + egg + honey mustard + salad",
                 "nl": "bacon + ei + honingmosterd + salade"
-              }
-            },
-            {
-              "name": "Carpaccio",
-              "price": 12.5,
-              "desc": {
-                "en": "parmesan cheese + truffle mayonnaise + salad",
-                "nl": "Parmezaanse kaas + truffelmayonaise + salade"
               }
             }
           ]
@@ -265,7 +241,7 @@ window.MENU_DATA = {
           "items": [
             {
               "name": "Chicken",
-              "price": 10.0,
+              "price": 10,
               "desc": {
                 "en": "tomato + cheese",
                 "nl": "tomaat + kaas"
@@ -273,7 +249,7 @@ window.MENU_DATA = {
             },
             {
               "name": "Brie Cheese",
-              "price": 10.0,
+              "price": 10,
               "desc": {
                 "en": "honey + walnut",
                 "nl": "honing + walnoot"
@@ -281,7 +257,7 @@ window.MENU_DATA = {
             },
             {
               "name": "Mozzarella",
-              "price": 10.0,
+              "price": 10,
               "desc": {
                 "en": "tomato + pesto",
                 "nl": "tomaat + pesto"
@@ -289,7 +265,7 @@ window.MENU_DATA = {
             },
             {
               "name": "Vegan",
-              "price": 10.0,
+              "price": 10,
               "desc": {
                 "en": "tomato + cheese (V)",
                 "nl": "tomaat + kaas (V)"
@@ -326,22 +302,22 @@ window.MENU_DATA = {
           "items": [
             {
               "name": "Chicken",
-              "price": 15.0,
+              "price": 15,
               "desc": null
             },
             {
               "name": "Goat Cheese",
-              "price": 15.0,
+              "price": 15,
               "desc": null
             },
             {
               "name": "Caprese",
-              "price": 15.0,
+              "price": 15,
               "desc": null
             },
             {
               "name": "Smoked Salmon",
-              "price": 15.0,
+              "price": 15,
               "desc": null
             }
           ]
@@ -370,11 +346,6 @@ window.MENU_DATA = {
               "desc": null
             },
             {
-              "name": "Hazelnut Cake",
-              "price": 6.0,
-              "desc": null
-            },
-            {
               "name": "Apple Pie",
               "price": 5.8,
               "desc": null
@@ -387,11 +358,6 @@ window.MENU_DATA = {
             {
               "name": "Carrot Cake",
               "price": 5.8,
-              "desc": null
-            },
-            {
-              "name": "Date Cake",
-              "price": 4.5,
               "desc": null
             },
             {
@@ -424,72 +390,72 @@ window.MENU_DATA = {
           "items": [
             {
               "name": "Coffee",
-              "price": 3.7,
-              "desc": null
-            },
-            {
-              "name": "Americano",
-              "price": 3.7,
-              "desc": null
-            },
-            {
-              "name": "Espresso",
-              "price": 3.3,
-              "desc": null
-            },
-            {
-              "name": "Double Espresso",
-              "price": 4.3,
-              "desc": null
-            },
-            {
-              "name": "Espresso Macchiato",
-              "price": 3.6,
-              "desc": null
-            },
-            {
-              "name": "Double Espresso Macchiato",
-              "price": 4.6,
-              "desc": null
-            },
-            {
-              "name": "Cortado",
-              "price": 3.6,
-              "desc": null
-            },
-            {
-              "name": "Cappuccino",
               "price": 3.9,
               "desc": null
             },
             {
-              "name": "Latte Macchiato",
-              "price": 4.2,
+              "name": "Americano",
+              "price": 3.9,
               "desc": null
             },
             {
-              "name": "Flat White",
-              "price": 4.9,
+              "name": "Espresso",
+              "price": 3.5,
               "desc": null
             },
             {
-              "name": "Hot Chocolate Milk",
+              "name": "Double Espresso",
               "price": 4.5,
               "desc": null
             },
             {
+              "name": "Espresso Macchiato",
+              "price": 3.8,
+              "desc": null
+            },
+            {
+              "name": "Double Espresso Macchiato",
+              "price": 4.8,
+              "desc": null
+            },
+            {
+              "name": "Cortado",
+              "price": 3.8,
+              "desc": null
+            },
+            {
+              "name": "Cappuccino",
+              "price": 4.1,
+              "desc": null
+            },
+            {
+              "name": "Latte Macchiato",
+              "price": 4.4,
+              "desc": null
+            },
+            {
+              "name": "Flat White",
+              "price": 5.1,
+              "desc": null
+            },
+            {
+              "name": "Hot Chocolate Milk",
+              "price": 4.7,
+              "desc": null
+            },
+            {
               "name": "Mocca",
-              "price": 5.7,
+              "price": 5.9,
               "desc": null
             },
             {
               "name": "Chai Latte",
-              "price": 5.0,
+              "price": 5.2,
               "desc": null
             },
             {
               "name": "Matcha Latte",
-              "price": 6.0,
+              "price": 6.2,
               "desc": null
             }
           ]
@@ -503,7 +469,7 @@ window.MENU_DATA = {
           "items": [
             {
               "name": "Tea (organic)",
-              "price": 3.9,
+              "price": 4.1,
               "desc": {
                 "en": "aged earl grey, gunpowder green, ginger lemon, jasmine green, rooibos South Africa",
                 "nl": "aged earl grey, gunpowder groen, gember citroen, jasmijn groen, rooibos Zuid-Afrika"
@@ -511,12 +477,12 @@ window.MENU_DATA = {
             },
             {
               "name": "Fresh Ginger Tea",
-              "price": 4.7,
+              "price": 4.9,
               "desc": null
             },
             {
               "name": "Fresh Mint Tea",
-              "price": 4.7,
+              "price": 4.9,
               "desc": null
             }
           ]
@@ -543,7 +509,7 @@ window.MENU_DATA = {
             },
             {
               "name": "Extra shot",
-              "price": 1.0,
+              "price": 1,
               "desc": null
             }
           ]
@@ -578,18 +544,13 @@ window.MENU_DATA = {
               }
             },
             {
-              "name": "Ice Coffee (Frappé)",
-              "price": 6.0,
-              "desc": null
-            },
-            {
               "name": "Ice Latte / Americano",
-              "price": 6.0,
+              "price": 6,
               "desc": null
             },
             {
               "name": "Ice Mocca",
-              "price": 6.7,
+              "price": 6,
               "desc": null
             },
             {
@@ -652,17 +613,12 @@ window.MENU_DATA = {
             },
             {
               "name": "Rose Lemonade Sparkling",
-              "price": 6.0,
+              "price": 6,
               "desc": null
             },
             {
               "name": "Lemonade",
-              "price": 6.0,
-              "desc": null
-            },
-            {
-              "name": "Tonic Espresso",
-              "price": 6.7,
+              "price": 6,
               "desc": null
             },
             {
@@ -709,14 +665,6 @@ window.MENU_DATA = {
               "name": "Pear Juice Appeleare",
               "price": 4.5,
               "desc": null
-            },
-            {
-              "name": "Smoothie",
-              "price": 7.0,
-              "desc": {
-                "en": "changes daily",
-                "nl": "wisselt elke dag"
-              }
             }
           ]
         }
@@ -725,48 +673,17 @@ window.MENU_DATA = {
     {
       "id": "bites",
       "nav": {
-        "en": "Bites & snacks",
-        "nl": "Borrel & snacks"
+        "en": "Snacks",
+        "nl": "Snacks"
       },
       "title": {
-        "en": "Bites & Snacks",
-        "nl": "Borrel & snacks"
+        "en": "Snacks",
+        "nl": "Snacks"
       },
       "note": null,
       "groups": [
         {
-          "title": {
-            "en": "Bites",
-            "nl": "Borrelplanken"
-          },
-          "note": {
-            "en": "served with sourdough",
-            "nl": "met zuurdesembrood"
-          },
-          "items": [
-            {
-              "name": "Meat Plank",
-              "price": 22.0,
-              "desc": {
-                "en": "salami / serrano ham / fuet / chorizo, olives / olive oil / balsamic vinegar",
-                "nl": "salami / serranoham / fuet / chorizo, olijven / olijfolie / balsamicoazijn"
-              }
-            },
-            {
-              "name": "Cheese Plank",
-              "price": 20.0,
-              "desc": {
-                "en": "brie / old amsterdam / gorgonzola, olives / olive oil / balsamic vinegar",
-                "nl": "brie / old amsterdam / gorgonzola, olijven / olijfolie / balsamicoazijn"
-              }
-            }
-          ]
-        },
-        {
-          "title": {
-            "en": "Snacks",
-            "nl": "Snacks"
-          },
+          "title": null,
           "note": null,
           "items": [
             {
@@ -776,17 +693,42 @@ window.MENU_DATA = {
             },
             {
               "name": "Olives",
-              "price": 6.0,
+              "price": 6,
               "desc": null
             },
             {
               "name": "Sourdough Bread & Butter",
-              "price": 8.0,
+              "price": 8,
               "desc": null
             },
             {
               "name": "Cheese",
               "price": 6.5,
+              "desc": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drink-of-the-season",
+      "nav": {
+        "en": "Seasonal",
+        "nl": "Seasonal"
+      },
+      "title": {
+        "en": "Seasonal",
+        "nl": "Seasonal"
+      },
+      "note": null,
+      "groups": [
+        {
+          "title": null,
+          "note": null,
+          "items": [
+            {
+              "name": "Glühwein",
+              "price": 8,
               "desc": null
             }
           ]
