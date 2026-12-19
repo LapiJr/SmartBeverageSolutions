@@ -167,3 +167,8 @@
 .toast.is-dirty { background: var(--vienna-red-dark); }
 
 .login-name { margin: 0; text-align: center; font-size: 1rem; }
+
+.ig-steps { padding-left: 1.25rem; margin: 0.75rem 0 1rem; }
+.ig-steps li { margin-bottom: 0.3rem; }
+#instagram-editor .mini { max-width: 34rem; }
+#instagram-editor .row-actions { margin-top: 1rem; }

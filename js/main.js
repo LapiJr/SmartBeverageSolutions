@@ -519,6 +519,29 @@ var HOURS = [
     applySettings(site.settings);
   }
 
+  // Instagram strip: the newest posts once Instagram is connected in the admin portal.
+  // Until then (or if Instagram cannot be reached) the photos in the page stay.
+  function initInstagram() {
+    var grid = $('.insta-grid');
+    if (!grid || !window.fetch) return;
+    fetch('/api/instagram', { headers: { Accept: 'application/json' } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        var posts = data && Array.isArray(data.posts) ? data.posts.slice(0, 6) : [];
+        if (posts.length < 3) return; // too few to fill the strip nicely: keep the photos
+        var prefix = lang === 'nl' ? 'Op Instagram: ' : 'On Instagram: ';
+        grid.innerHTML = posts.map(function (p) {
+          var text = (p.caption || '').replace(/\s+/g, ' ').trim();
+          if (text.length > 120) text = text.slice(0, 117) + '\u2026';
+          var alt = prefix + (text || (lang === 'nl' ? 'foto van Vienna Konditorei' : 'photo of Vienna Konditorei'));
+          return '<li><a href="' + escapeHtml(p.link).replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">' +
+            '<div class="media ratio-square"><img src="' + escapeHtml(p.image).replace(/"/g, '&quot;') + '" alt="' +
+            escapeHtml(alt).replace(/"/g, '&quot;') + '" width="800" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></a></li>';
+        }).join('');
+      })
+      .catch(function () { /* keep the photos in the page */ });
+  }
+
   function initLiveContent() {
     if (!window.fetch) return;
     var cached = read(SITE_KEY);
@@ -618,6 +641,7 @@ var HOURS = [
   initReveal();
   initMenuNav();
   initLiveContent();
+  initInstagram();
   initApply();
   initForms();
 })();

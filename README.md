@@ -83,6 +83,27 @@ include the server part.
 - Uploaded photos are stored by Netlify (Blobs), not in the `/images/` folder.
 - Costs: all of this fits in Netlify's free plan for a cafe website.
 
+## Instagram posts on the home page
+
+The Instagram strip on the home page can show the newest posts of @vienna.konditorei. Until it is
+connected (or if Instagram cannot be reached) it shows the photos `insta-1.jpg` to `insta-6.jpg`.
+
+To connect it, once:
+
+1. In the Instagram app, make @vienna.konditorei a professional account (business or creator):
+   *Settings* > *Account type and tools*.
+2. Go to [developers.facebook.com](https://developers.facebook.com), *My Apps* > *Create app*, and add
+   the product **Instagram** with **API setup with Instagram login**.
+3. Under *Generate access tokens*, add the account @vienna.konditorei and log in. If Meta asks for it,
+   first add the account as an Instagram tester under *App roles* and accept the invite in the Instagram
+   app (*Settings* > *Website permissions* / *Apps and websites*). Copy the access key it shows.
+4. In the admin portal, open **Website** > **Instagram**, paste the key and click **Connect**.
+
+Meta renames these menus now and then; the steps stay the same. The key lasts 60 days and the website
+renews it automatically every week, so this is needed only once. New posts show on the website within
+about 30 minutes. If Instagram ever refuses the key, the portal shows the error and the strip keeps the
+last posts; connect again with a new key.
+
 ## Everyday changes
 
 Most everyday changes (menu and photos) are now done in the admin portal. The notes below are for

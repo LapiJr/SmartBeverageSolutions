@@ -698,6 +698,7 @@
       state.settings = site.settings || { hours: null, jobs: null, announcement: null, texts: {} };
       setMenu(site.menu);
       renderPhotos();
+      loadInstagram();
       return loadDefaults().then(renderSettings);
     }).catch(function (err) {
       state.loaded.site = false;
@@ -947,6 +948,58 @@
     state.settings.texts = texts;
     saveSettings('website-status');
   });
+
+  // ---- Instagram connection ----
+  function when(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function renderInstagram(st, message, isError) {
+    var box = $('#instagram-editor');
+    var nodes = [];
+    if (message) nodes.push(h('p', { class: isError ? 'form-error' : 'form-ok', role: 'status', text: message }));
+    if (st && st.connected) {
+      nodes.push(h('p', {}, ['Connected', st.username ? ' as ' : '', st.username ? h('strong', { text: '@' + st.username }) : '', '. ',
+        st.posts !== null && st.posts !== undefined ? 'The home page shows the newest ' + Math.min(st.posts, 6) + ' posts.' : '']));
+      var lines = [];
+      if (st.checkedAt) lines.push('Last checked: ' + when(st.checkedAt) + '. New posts appear within about 30 minutes.');
+      if (st.expiresAt) lines.push('The key is renewed automatically every week. Current key valid until ' + when(st.expiresAt) + '.');
+      lines.forEach(function (l) { nodes.push(h('p', { class: 'note-small', text: l })); });
+      if (st.error) nodes.push(h('p', { class: 'notice', text: 'Instagram gave an error the last time: ' + st.error + ' The strip keeps showing the last posts. If this stays, connect again with a new key.' }));
+      nodes.push(h('div', { class: 'row-actions' }, [
+        h('a', { class: 'btn btn--outline btn--small', href: '/#visit', target: '_blank', rel: 'noopener', text: 'View the home page' }),
+        h('button', { class: 'btn btn--danger btn--small', type: 'button', text: 'Disconnect', onclick: function () {
+          if (!window.confirm('Disconnect Instagram? The home page then shows its own photos again.')) return;
+          api('/api/admin/instagram', { method: 'DELETE' }).then(function (r) { renderInstagram(r.status, 'Instagram is disconnected.'); })
+            .catch(function (err) { renderInstagram(st, err.message, true); });
+        } })
+      ]));
+    } else {
+      var id = 'ig-token';
+      var input = h('input', { class: 'input input--s', id: id, type: 'password', autocomplete: 'off', spellcheck: 'false', placeholder: 'Paste the access key here' });
+      nodes.push(h('p', { text: 'Not connected yet. The home page shows its own photos until you connect.' }));
+      nodes.push(h('ol', { class: 'note-small ig-steps' }, [
+        h('li', { text: 'In the Instagram app, make sure @vienna.konditorei is a professional account (Settings, Account type and tools).' }),
+        h('li', { text: 'On developers.facebook.com, create an app and add the product "Instagram" with "API setup with Instagram login".' }),
+        h('li', { text: 'Under "Generate access tokens", add the account @vienna.konditorei, log in, and copy the access key it shows.' }),
+        h('li', { text: 'Paste the key below and click Connect.' })
+      ]));
+      nodes.push(h('div', { class: 'mini' }, [h('label', { for: id, text: 'Instagram access key' }), input]));
+      nodes.push(h('div', { class: 'row-actions' }, [h('button', { class: 'btn btn--small', type: 'button', text: 'Connect', onclick: function (e) {
+        var btn = e.target; btn.disabled = true; btn.textContent = 'Connecting\u2026';
+        api('/api/admin/instagram', { method: 'POST', body: { token: input.value } })
+          .then(function (r) { renderInstagram(r.status, 'Instagram is connected. The home page now shows your newest posts.'); })
+          .catch(function (err) { renderInstagram(st, err.message, true); });
+      } })]));
+    }
+    fill(box, nodes);
+  }
+
+  function loadInstagram() {
+    api('/api/admin/instagram').then(function (st) { renderInstagram(st); })
+      .catch(function (err) { if (err.status !== 401) renderInstagram(null, err.message, true); });
+  }
 
   function renderSettings() {
     renderHours();

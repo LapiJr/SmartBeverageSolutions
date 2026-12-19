@@ -490,6 +490,104 @@ async function serveCv(id) {
 }
 
 // ---------------------------------------------------------------------------
+// Instagram: the newest posts of @vienna.konditorei for the strip on the home page.
+// Connected once in the admin portal with an access key from Instagram ("Instagram API with
+// Instagram Login"). The key lasts 60 days; it is renewed here automatically every week.
+// The key stays on the server and is never sent to visitors.
+// ---------------------------------------------------------------------------
+const IG_API = () => process.env.INSTAGRAM_API_URL || 'https://graph.instagram.com';
+const IG_FEED_MINUTES = 30;          // how long the list of posts is kept before asking Instagram again
+const IG_REFRESH_DAYS = 7;           // renew the key this often (it would expire after 60 days)
+
+async function igGet(path, token) {
+  const sep = path.includes('?') ? '&' : '?';
+  const res = await fetch(`${IG_API()}${path}${sep}access_token=${encodeURIComponent(token)}`);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || body.error) {
+    const err = new Error((body.error && body.error.message) || `Instagram answered ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return body;
+}
+
+const igState = async () => (await data().get('instagram', { type: 'json' })) || null;
+const saveIgState = (state) => data().setJSON('instagram', state);
+
+function igStatus(state, feed) {
+  if (!state || !state.token) return { connected: false };
+  return {
+    connected: true,
+    username: state.username || null,
+    connectedAt: state.connectedAt || null,
+    refreshedAt: state.refreshedAt || null,
+    expiresAt: state.expiresAt || null,
+    error: state.error || null,
+    posts: feed && Array.isArray(feed.posts) ? feed.posts.length : null,
+    checkedAt: feed ? feed.fetchedAt : null,
+  };
+}
+
+function toPost(m) {
+  const image = m.media_type === 'VIDEO' ? m.thumbnail_url : m.media_url;
+  if (!image || !/^https:\/\//.test(image) || !/^https:\/\/(www\.)?instagram\.com\//.test(m.permalink || '')) return null;
+  return { id: String(m.id), image, link: m.permalink, caption: String(m.caption || '').slice(0, 300), time: m.timestamp || null };
+}
+
+async function refreshIgToken(state) {
+  const now = Date.now();
+  const last = Date.parse(state.refreshedAt || state.connectedAt || 0) || 0;
+  if (now - last < IG_REFRESH_DAYS * 86400000) return state;
+  try {
+    const r = await igGet('/refresh_access_token?grant_type=ig_refresh_token', state.token);
+    if (r.access_token) {
+      state = { ...state, token: r.access_token, refreshedAt: new Date(now).toISOString(),
+        expiresAt: r.expires_in ? new Date(now + r.expires_in * 1000).toISOString() : state.expiresAt, error: null };
+      await saveIgState(state);
+    }
+  } catch (err) {
+    console.error('Instagram key renewal failed', err);
+  }
+  return state;
+}
+
+async function instagramFeed({ force = false } = {}) {
+  let state = await igState();
+  if (!state || !state.token) return { connected: false, posts: [] };
+  const cache = await data().get('instagram-feed', { type: 'json' });
+  const fresh = cache && Date.now() - Date.parse(cache.fetchedAt) < IG_FEED_MINUTES * 60000;
+  if (fresh && !force) return { connected: true, posts: cache.posts };
+  state = await refreshIgToken(state);
+  try {
+    const r = await igGet('/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp&limit=12', state.token);
+    const posts = (r.data || []).map(toPost).filter(Boolean);
+    const feed = { fetchedAt: new Date().toISOString(), posts };
+    await data().setJSON('instagram-feed', feed);
+    if (state.error) await saveIgState({ ...state, error: null });
+    return { connected: true, posts };
+  } catch (err) {
+    console.error('Instagram feed failed', err);
+    await saveIgState({ ...state, error: err.message, errorAt: new Date().toISOString() });
+    return { connected: true, posts: cache ? cache.posts : [] };   // keep showing the last posts we had
+  }
+}
+
+async function connectInstagram(req) {
+  const body = await readJson(req);
+  const token = String(body?.token || '').trim();
+  if (token.length < 20 || /\s/.test(token)) return fail(400, 'This does not look like an Instagram access key. Copy the whole key and try again.');
+  let me;
+  try { me = await igGet('/me?fields=user_id,username', token); }
+  catch (err) { return fail(400, 'Instagram did not accept this key: ' + err.message); }
+  const now = new Date().toISOString();
+  await saveIgState({ token, username: me.username || null, connectedAt: now, refreshedAt: now,
+    expiresAt: new Date(Date.now() + 60 * 86400000).toISOString(), error: null });
+  await data().delete('instagram-feed');
+  const feed = await instagramFeed({ force: true });
+  return json({ ok: true, status: igStatus(await igState(), { posts: feed.posts, fetchedAt: now }) });
+}
+
+// ---------------------------------------------------------------------------
 // Router
 // ---------------------------------------------------------------------------
 export default async (req, context) => {
@@ -530,6 +628,13 @@ export default async (req, context) => {
 
     if (path.startsWith('/api/img/') && method === 'GET') return serveImage(path.slice(9));
     if (path === '/api/forms' && method === 'POST') return receiveForm(req);
+    if (path === '/api/instagram' && method === 'GET') {
+      const feed = await instagramFeed();
+      return json({ posts: feed.posts.slice(0, 6) }, 200, {
+        'Cache-Control': 'public, max-age=0, must-revalidate',
+        'Netlify-CDN-Cache-Control': 'public, s-maxage=600, stale-while-revalidate=3600',
+      });
+    }
 
     // ---- login ----
     if (path === '/api/login' && method === 'POST') return login(req);
@@ -545,6 +650,13 @@ export default async (req, context) => {
       const route = path.slice('/api/admin/'.length);
 
       if (route === 'me' && method === 'GET') return json({ user, name: USERS[user] });
+      if (route === 'instagram' && method === 'GET') return json(igStatus(await igState(), await data().get('instagram-feed', { type: 'json' })));
+      if (route === 'instagram' && method === 'POST') return connectInstagram(req);
+      if (route === 'instagram' && method === 'DELETE') {
+        await data().delete('instagram');
+        await data().delete('instagram-feed');
+        return json({ ok: true, status: { connected: false } });
+      }
       if (route === 'password' && method === 'POST') return changePassword(req, user, auth);
 
       if (route === 'site' && method === 'GET') {
