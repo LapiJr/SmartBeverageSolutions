@@ -152,8 +152,17 @@ var HOURS = [
     var header = $('[data-header]');
     if (!header) return;
     var ticking = false;
+    // Two switch points: shrink after 60px, grow back only near the top (10px).
+    // When the header shrinks the page gets 20px shorter and the browser moves the scroll
+    // position to match; with a single switch point that made the header jump back and
+    // forth. The gap between the two points is larger than that 20px, so it cannot loop.
+    var SHRINK_AT = 60;
+    var GROW_AT = 10;
     function update() {
-      header.classList.toggle('is-scrolled', window.scrollY > 24);
+      var y = window.scrollY;
+      var small = header.classList.contains('is-scrolled');
+      if (!small && y > SHRINK_AT) header.classList.add('is-scrolled');
+      else if (small && y < GROW_AT) header.classList.remove('is-scrolled');
       ticking = false;
     }
     window.addEventListener('scroll', function () {
