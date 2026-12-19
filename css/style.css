@@ -1260,3 +1260,59 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .site-header, .mobile-menu, .menu-nav, .lang-bar, .site-footer .footer-nav { display: none !important; }
   body { background: #fff; }
 }
+
+/* --------------------------------------------------------------------------
+   Home page: classic coffee house layout (centred, like the menu card)
+   -------------------------------------------------------------------------- */
+
+.home-hero { padding-top: clamp(1rem, 3vw, 2rem); }
+.home-frame {
+  max-width: var(--container);
+  margin: 0 var(--gutter);
+  padding: 10px;
+  border: 1px solid var(--vienna-red);
+}
+@media (min-width: 1340px) { .home-frame { margin-inline: auto; } }
+.home-frame .media { aspect-ratio: 16 / 8; border-radius: 0; }
+@media (max-width: 700px) { .home-frame .media { aspect-ratio: 4 / 5; } }
+
+.home-title { text-align: center; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 0; }
+.home-title h1 { max-width: 16ch; margin: 0 auto 0.25em; }
+.home-title .accent { color: var(--text-muted); margin: 0 auto; max-width: 34rem; }
+.home-title .btn-row { justify-content: center; }
+
+.home-center { text-align: center; }
+.home-rule { width: 64px; height: 1px; border: 0; margin: 0 auto 1.75rem; background: var(--vienna-red); }
+.home-buttons { justify-content: center; margin-top: 0; }
+
+.home-trio { display: grid; gap: 2.5rem; list-style: none; margin: 0; padding: 0; }
+@media (min-width: 768px) { .home-trio { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+.home-trio h3 { margin: 1.25rem 0 0.35rem; }
+.home-trio p { color: var(--text-muted); max-width: 22rem; margin-inline: auto; }
+
+.home-owner { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 768px) { .home-owner { grid-template-columns: 5fr 7fr; gap: clamp(3rem, 6vw, 6rem); } }
+.home-owner h2.eyebrow { font-family: var(--font-body); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.24em; color: var(--vienna-red); }
+.home-owner blockquote { margin: 0; }
+.home-quote {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+.home-owner cite {
+  font-style: normal;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vienna-red);
+}
+.home-owner-text { margin-top: 1.5rem; }
+
+.home-teaser { text-align: left; }
+
+.home-visit .home-hours { display: inline-grid; text-align: left; margin: 0.5rem auto 2rem; }
+.home-visit .map { max-width: 980px; margin: clamp(2.5rem, 5vw, 3.5rem) auto 0; }

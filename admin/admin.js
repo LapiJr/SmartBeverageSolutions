@@ -416,10 +416,10 @@
      ------------------------------------------------------------------------ */
   var SLOTS = [
     ['hero-cafe.jpg', 'Home: large photo at the top', '2400 x 1500, wide'],
-    ['home-intro.jpg', 'Home: welcome', '1200 x 1600, tall'],
-    ['highlight-pastries.jpg', 'Home: fresh pastries and cakes', '900 x 1125, tall'],
-    ['highlight-coffee.jpg', 'Home: specialty coffee', '900 x 1125, tall'],
-    ['highlight-lunch.jpg', 'Home: breakfast and lunch', '900 x 1125, tall'],
+    ['home-owner.jpg', 'Home: owner section (a photo of Ali)', '1200 x 1500, tall'],
+    ['highlight-pastries.jpg', 'Home: pastries and cake', '900 x 1125, shown square'],
+    ['highlight-coffee.jpg', 'Home: specialty coffee', '900 x 1125, shown square'],
+    ['highlight-lunch.jpg', 'Home: breakfast and lunch', '900 x 1125, shown square'],
     ['insta-1.jpg', 'Home: Instagram strip 1', '800 x 800, square'],
     ['insta-2.jpg', 'Home: Instagram strip 2', '800 x 800, square'],
     ['insta-3.jpg', 'Home: Instagram strip 3', '800 x 800, square'],
@@ -720,9 +720,8 @@
     ['Home page', [
       ['home.hero.title', 'Large heading at the top'],
       ['home.hero.sub', 'Line under the heading'],
-      ['home.intro.title', 'Welcome: heading'],
-      ['home.intro.lede', 'Welcome: first text', true],
-      ['home.intro.text', 'Welcome: second text', true]
+      ['home.owner.quote', 'Owner section: quote'],
+      ['home.owner.text', 'Owner section: text under the quote', true]
     ]],
     ['About page', [
       ['about.title', 'Large heading at the top'],

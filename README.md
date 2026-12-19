@@ -142,6 +142,7 @@ Photos of Vienna are now in every spot on the website, except these, which still
 placeholder (a beige card with the file name and the ideal size):
 
 - `about-team.jpg`: a photo of Ali, next to the owner story on the About page
+- `home-owner.jpg`: a photo of Ali for the owner section on the home page (now the barista photo)
 - `history-1.jpg` to `history-4.jpg`: old photos for the "Over the years" page
 
 `gallery-4.jpg`, `about-terrace.jpg`, `insta-1.jpg` and `og-image.jpg` still use the two first photos (the
@@ -154,7 +155,7 @@ temporary stock photos, Unsplash works well (search terms are suggested).
 | File | Ideal size (px) | Where | What to show (Unsplash search) |
 |---|---|---|---|
 | `hero-cafe.jpg` | 2400 x 1500 | Home, top | Coffee with a pastry, or the cafe interior ("coffee and cake table") |
-| `home-intro.jpg` | 1200 x 1600 (tall) | Home, welcome | Coffee by the window ("coffee window cafe") |
+| `home-owner.jpg` | 1200 x 1500 | Home, owner section | A photo of Ali (now the barista photo) |
 | `highlight-pastries.jpg` | 900 x 1125 | Home, highlights | Pastries and cakes ("croissants bakery") |
 | `highlight-coffee.jpg` | 900 x 1125 | Home, highlights | Specialty coffee ("flat white latte art") |
 | `highlight-lunch.jpg` | 900 x 1125 | Home, highlights | Breakfast or lunch ("sourdough sandwich") |
