@@ -209,6 +209,7 @@ function cleanMenu(input) {
 // One-time changes to the menu saved in the portal, applied once after they are published.
 // Each update sets exact results, so it does no harm if two requests apply it at the same time.
 let migrationsDone = false;
+const HISTORY_RESET_ID = 'history-2026-12-20';
 async function runMigrations() {
   if (migrationsDone) return;
   const store = data();
@@ -217,6 +218,17 @@ async function runMigrations() {
     const menu = await store.get('menu', { type: 'json' });
     if (menu) await store.setJSON('menu', applyMenuUpdate(menu));
     done[MENU_UPDATE_ID] = new Date().toISOString();
+    await store.setJSON('migrations', done);
+  }
+  // 20 December 2026: the "Over the years" page got 14 old photos. A list saved earlier in the
+  // portal that only holds the old placeholder files without any year or caption is a leftover,
+  // so it is cleared and the page shows its own 14 photos. A real list is left alone.
+  if (!done[HISTORY_RESET_ID]) {
+    const imgs = await store.get('images', { type: 'json' });
+    const list = imgs && imgs.history;
+    const leftover = Array.isArray(list) && list.every((h) => /^\/images\/history-[1-4]\.jpg$/.test(h.src) && !h.year && !(h.caption && (h.caption.en || h.caption.nl)));
+    if (leftover) await store.setJSON('images', { ...imgs, history: null });
+    done[HISTORY_RESET_ID] = new Date().toISOString();
     await store.setJSON('migrations', done);
   }
   migrationsDone = true;
