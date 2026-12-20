@@ -6,9 +6,10 @@
 
 # Netlify scans every file for the secret settings (passwords, token) before publishing.
 # The photo converter in admin/vendor is one large third party file, where a short password
-# can appear by coincidence. It holds no secrets, so it is skipped.
+# can appear by coincidence. Photos in images/ are skipped for the same reason: their data can
+# contain the same letters as a short password by pure chance. Neither holds any secrets.
 [build.environment]
-  SECRETS_SCAN_OMIT_PATHS = "admin/vendor/**"
+  SECRETS_SCAN_OMIT_PATHS = "admin/vendor/**,images/**"
 
 # The admin portal, the live menu and the menu PDF run as one small function.
 # Netlify installs what it needs from package.json by itself.
