@@ -1273,10 +1273,10 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   border: 1px solid var(--vienna-red);
 }
 @media (min-width: 1340px) { .home-frame { margin-inline: auto; } }
-.home-frame .media { aspect-ratio: 16 / 8; border-radius: 0; }
-/* keep the coffee cup (bottom right of the photo) in view when the photo is cropped */
-.home-frame .media img { object-position: 70% 80%; }
-@media (max-width: 700px) { .home-frame .media img { object-position: 93% 80%; } }
+.home-frame .media { aspect-ratio: 16 / 9; border-radius: 0; }
+/* keep the statue and the coffee cup in view when the photo is cropped */
+.home-frame .media img { object-position: 50% 30%; }
+@media (max-width: 700px) { .home-frame .media img { object-position: 82% 50%; } }
 @media (max-width: 700px) { .home-frame .media { aspect-ratio: 4 / 5; } }
 
 .home-title { text-align: center; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 0; }
