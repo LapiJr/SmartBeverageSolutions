@@ -508,8 +508,9 @@ var HOURS = [
       var src = slots[file] && item.src.indexOf('/images/') === 0 ? '/api/img/' + slots[file] : withVersion(item.src);
       var caption = (item.caption && item.caption[lang]) || '';
       var alt = caption || (lang === 'nl' ? 'Oude foto van Vienna Konditorei' : 'Old photo of Vienna Konditorei');
-      return '<li class="history-item reveal is-visible"><figure><div class="media ratio-wide"><img src="' + escapeHtml(src) +
-        '" alt="' + escapeHtml(alt).replace(/"/g, '&quot;') + '" width="1600" height="1200" loading="lazy" decoding="async"></div><figcaption>' +
+      // old photos come in all shapes, so they are shown whole (not cropped)
+      return '<li class="history-item reveal is-visible"><figure><div class="media"><img src="' + escapeHtml(src) +
+        '" alt="' + escapeHtml(alt).replace(/"/g, '&quot;') + '" loading="lazy" decoding="async"></div><figcaption>' +
         (item.year ? '<span class="history-year">' + escapeHtml(item.year) + '</span>' : '') +
         (caption ? '<p>' + escapeHtml(caption) + '</p>' : '') + '</figcaption></figure></li>';
     }).join('');

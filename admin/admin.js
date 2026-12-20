@@ -599,9 +599,9 @@
     ]);
   }
 
-  var DEFAULT_HISTORY = [1, 2, 3, 4].map(function (n) {
-    return { src: '/images/history-' + n + '.jpg', year: '', caption: { en: '', nl: '' } };
-  });
+  // The starting list of old photos is read from the "Over the years" pages (see loadDefaults),
+  // so their years and captions are already filled in.
+  var DEFAULT_HISTORY = [];
 
   function historyList() {
     return Array.isArray(state.images.history) ? state.images.history : JSON.parse(JSON.stringify(DEFAULT_HISTORY));
@@ -699,7 +699,7 @@
       setMenu(site.menu);
       renderPhotos();
       loadInstagram();
-      return loadDefaults().then(renderSettings);
+      return loadDefaults().then(function () { renderPhotos(); renderSettings(); });
     }).catch(function (err) {
       state.loaded.site = false;
       if (err.status !== 401) markMenu(err.message, 'is-dirty');
@@ -756,6 +756,23 @@
     }
     return Promise.all([page('/'), page('/nl/'), page('/about.html'), page('/nl/over-ons.html'), page('/vacancies.html'), page('/nl/vacatures.html'), page('/over-the-years.html'), page('/nl/door-de-jaren.html')])
       .then(function (docs) {
+        // the old photos on the "Over the years" pages, with years and captions in both languages
+        var past = {};
+        [docs[6], docs[7]].forEach(function (doc, i) {
+          var lang = i ? 'nl' : 'en';
+          $all('.history-item', doc).forEach(function (li, n) {
+            var img = $('img', li);
+            var src = img ? img.getAttribute('src').split('?')[0] : '';
+            if (!src) return;
+            var item = past[n] = past[n] || { src: src, year: '', caption: { en: '', nl: '' } };
+            var year = $('.history-year', li);
+            if (year && !item.year) item.year = year.textContent.trim();
+            var cap = $('figcaption p', li);
+            item.caption[lang] = cap ? cap.textContent.trim() : '';
+          });
+        });
+        DEFAULT_HISTORY = Object.keys(past).sort(function (a, b) { return a - b; }).map(function (k) { return past[k]; });
+
         docs.slice(0, 4).concat(docs.slice(6, 8)).forEach(function (doc, i) {
           var lang = i % 2 ? 'nl' : 'en';
           $all('[data-text]', doc).forEach(function (el) {
