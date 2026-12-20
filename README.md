@@ -162,8 +162,6 @@ with
 Photos of Vienna are now in every spot on the website, except these, which still show a labelled
 placeholder (a beige card with the file name and the ideal size):
 
-- `about-team.jpg`: a photo of Ali, next to the owner story on the About page
-- `home-owner.jpg`: a photo of Ali for the owner section on the home page (now the barista photo)
 - `history-1.jpg` to `history-4.jpg`: old photos for the "Over the years" page
 
 `gallery-4.jpg`, `about-terrace.jpg`, `insta-1.jpg` and `og-image.jpg` still use the two first photos (the
@@ -176,7 +174,7 @@ temporary stock photos, Unsplash works well (search terms are suggested).
 | File | Ideal size (px) | Where | What to show (Unsplash search) |
 |---|---|---|---|
 | `hero-cafe.jpg` | 2400 x 1500 | Home, top | Coffee with a pastry, or the cafe interior ("coffee and cake table") |
-| `home-owner.jpg` | 1200 x 1500 | Home, owner section | A photo of Ali (now the barista photo) |
+| `home-owner.jpg` | 1200 x 1500 | Home, owner section | A photo of Ali |
 | `highlight-pastries.jpg` | 900 x 1125 | Home, highlights | Pastries and cakes ("croissants bakery") |
 | `highlight-coffee.jpg` | 900 x 1125 | Home, highlights | Specialty coffee ("flat white latte art") |
 | `highlight-lunch.jpg` | 900 x 1125 | Home, highlights | Breakfast or lunch ("sourdough sandwich") |
@@ -191,7 +189,7 @@ temporary stock photos, Unsplash works well (search terms are suggested).
 | `about-cakes.jpg` | 1200 x 1500 | About | Cakes in the counter |
 | `about-coffee.jpg` | 1200 x 1500 | About | Barista at work |
 | `about-terrace.jpg` | 1200 x 1500 | About | Terrace |
-| `about-team.jpg` | 1200 x 1500 | About, the owner | A photo of Ali |
+| `about-team.jpg` | 1200 x 1500 | About, the owner | A photo of Ali (same as home-owner.jpg) |
 | `vacancies-team.jpg` | 1200 x 1500 | Vacancies | Team member at work |
 | `contact-cafe.jpg` | 1200 x 1500 | Contact | Front of the cafe |
 | `og-image.jpg` | 1200 x 630 | Shown when the site is shared on WhatsApp, Facebook etc. | Your best photo with some calm space |
